@@ -1,0 +1,107 @@
+{
+  "programs": [
+    {
+      "id": "personal-training",
+      "number": "01",
+      "tag": "Flagship 1-on-1",
+      "title": "ELITE PERSONAL TRAINING",
+      "description": "Maximum 1-on-1 focus for rapid results in Fat Loss, Muscle Gain, or Specialized Injury Care.",
+      "offlinePrice": 15000,
+      "onlinePrice": 12000,
+      "sessions": 26,
+      "featured": true
+    },
+    {
+      "id": "strength-conditioning",
+      "number": "02",
+      "tag": "Athletic Output",
+      "title": "HIGH-PERFORMANCE S&C",
+      "description": "Built specifically for competitive athletes and performance-driven clients looking to dominate.",
+      "offlinePrice": 12000,
+      "onlinePrice": 10000,
+      "sessions": 12,
+      "featured": false
+    },
+    {
+      "id": "cricket-sc",
+      "number": "03",
+      "tag": "Pro Cricketer Prep",
+      "title": "SPECIALIZED CRICKET S&C",
+      "description": "Professional-grade programming focusing on explosive speed, rotational power, and match-day agility.",
+      "offlinePrice": 12000,
+      "onlinePrice": 10000,
+      "sessions": 12,
+      "featured": false
+    },
+    {
+      "id": "rehab-prehab",
+      "number": "04",
+      "tag": "Recovery & Mobility",
+      "title": "INJURY REHAB & PREHAB",
+      "description": "Scientific movement correction, pain elimination, and structural joint strengthening.",
+      "offlinePrice": 12000,
+      "onlinePrice": 10000,
+      "sessions": 12,
+      "featured": false
+    },
+    {
+      "id": "olympic-weightlifting",
+      "number": "05",
+      "tag": "Explosive Technique",
+      "title": "OLYMPIC WEIGHTLIFTING",
+      "description": "Master elite power development through precise Snatch and Clean & Jerk technical mastery.",
+      "offlinePrice": 6000,
+      "onlinePrice": 5000,
+      "sessions": 12,
+      "featured": false
+    },
+    {
+      "id": "group-training",
+      "number": "06",
+      "tag": "High-Energy Community",
+      "title": "DYNAMIC GROUP TRAINING",
+      "description": "Achieve peak fitness and strength inside an intense, motivating, small-group community.",
+      "offlinePrice": 12000,
+      "onlinePrice": 10000,
+      "sessions": 12,
+      "featured": false
+    }
+  ],
+  "nutritionPlans": [
+    {
+      "id": "nutri-1m",
+      "badge": "Starter Sprint",
+      "title": "1 MONTH INTENSIVE PLAN",
+      "price": 10000,
+      "note": "Fully personalised Veg / Non-Veg macro blueprint to kickstart fat loss or lean muscle growth.",
+      "bestValue": false
+    },
+    {
+      "id": "nutri-3m",
+      "badge": "Save ₹10,000",
+      "title": "3 MONTHS TRANSFORMATION BLUEPRINT",
+      "price": 20000,
+      "note": "Progressive metabolic & body recomposition nutrition across a full 12-week transformation cycle.",
+      "bestValue": false
+    },
+    {
+      "id": "nutri-6m",
+      "badge": "Save ₹30,000",
+      "title": "6 MONTHS COMPLETE LIFESTYLE OVERHAUL",
+      "price": 30000,
+      "note": "Complete physique & habit transformation with multi-phase fat loss, refeeds, and performance fueling.",
+      "bestValue": false
+    },
+    {
+      "id": "nutri-1y",
+      "badge": "👑 Best Value — Save ₹80,000!",
+      "title": "1 YEAR ELITE LEGACY MEMBERSHIP",
+      "price": 40000,
+      "note": "Year-round elite nutrition coaching covering cutting, lean bulking, maintenance & peak conditioning.",
+      "bestValue": true
+    }
+  ],
+  "consultations": [],
+  "reviews": [],
+  "logoFile": "rp-logo-1797358639823.jpeg"
+}
