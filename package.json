@@ -1,0 +1,14 @@
+
+{
+  "name": "rp-fitness-fullstack",
+  "version": "1.0.0",
+  "description": "Full-stack fitness coaching website and admin portal for RP Fitness (Coach Raj Pandey)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
