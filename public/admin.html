@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RP Fitness — Coach Raj Pandey Admin Portal</title>
+  <link id="adminFavicon" rel="icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #14141a;
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.5;
+    }
+    h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding: 18px 24px; background: #111116; border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid transparent; font-weight: 700;
+      font-size: 0.88rem; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-gold { background: var(--gold); color: #09090b; }
+    .btn-outline { background: rgba(255,255,255,0.06); color: var(--text); border-color: var(--border); }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+    .btn-green { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+
+    .login-wrap {
+      min-height: 85vh; display: grid; place-items: center; padding: 20px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .input {
+      width: 100%; background: #0d0d12; border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-family: inherit; font-size: 0.92rem;
+    }
+    .input:focus { outline: none; border-color: var(--gold); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .stat-box strong { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--gold-bright); line-height: 1; }
+    .stat-box span { font-size: 0.84rem; color: var(--muted); }
+
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .tab-btn.active { background: var(--gold); color: #09090b; border-color: var(--gold); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .item-list { display: grid; gap: 14px; }
+    .lead-card {
+      background: #101015; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      display: grid; gap: 10px;
+    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-new { background: rgba(245,158,11,0.18); color: var(--gold-bright); }
+    .badge-ok { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .alert { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem; display: none; }
+    .alert.ok { display: block; background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid #10b981; }
+    .alert.err { display: block; background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid #ef4444; }
+
+    @media (max-width: 820px) {
+      .stats, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap">
+    <div class="card" style="width:100%; max-width:420px; border-color: rgba(245,158,11,0.4);">
+      <h1 style="font-size:2.4rem; color:var(--gold-bright); margin-bottom:4px;">RP FITNESS ADMIN</h1>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:20px;">Coach Raj Pandey — Portal Login</p>
+      <div id="loginAlert" class="alert"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="loginUser" class="input" value="raj" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" class="input" placeholder="Default: RPFitness@2026" required />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">Sign In →</button>
+      </form>
+      <div style="margin-top:16px; text-align:center;">
+        <a href="/" style="font-size:0.84rem; color:var(--muted);">← Back to Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashView" style="display:none;">
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <img id="topbarLogo" src="" alt="" style="display:none; width:44px; height:44px; border-radius:50%; object-fit:cover; border:1.5px solid var(--gold);" />
+        <div>
+          <h2 style="font-size:1.8rem; color:var(--gold-bright); line-height:1;">RP FITNESS — COACH DASHBOARD</h2>
+          <small style="color:var(--muted);">Manage Consultations, Upload Client Review Videos, Update Pricing &amp; Website Logo</small>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="/" class="btn btn-outline">🌐 View Public Site</a>
+        <button onclick="logout()" class="btn btn-danger">Logout</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats">
+        <div class="stat-box"><strong id="statLeads">0</strong><span>Total Inquiries</span></div>
+        <div class="stat-box"><strong id="statNew">0</strong><span>New / Uncontacted</span></div>
+        <div class="stat-box"><strong id="statPubRev">0</strong><span>Published Video Reviews</span></div>
+        <div class="stat-box"><strong id="statPendRev">0</strong><span>Pending Review Approvals</span></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('leads', this)">📋 Client Inquiries</button>
+        <button class="tab-btn" onclick="switchTab('reviews', this)">🎥 Client Video Reviews</button>
+        <button class="tab-btn" onclick="switchTab('pricing', this)">💰 Edit Program &amp; Diet Pricing</button>
+        <button class="tab-btn" onclick="switchTab('logo', this)">🖼️ Website Logo</button>
+      </div>
+
+      <!-- TAB 1: LEADS -->
+      <div id="tab-leads">
+        <div id="leadsList" class="item-list"></div>
+      </div>
+
+      <!-- TAB 2: VIDEO REVIEWS -->
+      <div id="tab-reviews" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.7rem; color:var(--gold-bright); margin-bottom:12px;">UPLOAD CLIENT VIDEO REVIEW</h3>
+            <div id="adminUploadAlert" class="alert"></div>
+            <form id="adminUploadForm" onsubmit="uploadAdminReview(event)">
+              <div class="form-group">
+                <label>Client Name *</label>
+                <input type="text" id="aClientName" class="input" required placeholder="e.g. Rohit Deshmukh" />
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select id="aCategory" class="input">
+                  <option value="fatloss">Fat Loss &amp; Muscle</option>
+                  <option value="cricket">Cricket &amp; S&amp;C</option>
+                  <option value="rehab">Rehab &amp; Mobility</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Program / Achievement</label>
+                <input type="text" id="aProgram" class="input" placeholder="e.g. Lost 14kg in 12 Weeks • Personal Training" />
+              </div>
+              <div class="form-group">
+                <label>Quote / Review Text *</label>
+                <textarea id="aQuote" rows="3" class="input" required placeholder="Client testimonial summary..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Upload Video File (.mp4 / .mov / .webm)</label>
+                <input type="file" id="aVideoFile" accept="video/*" class="input" />
+              </div>
+              <div class="form-group">
+                <label>OR YouTube / Shorts Link</label>
+                <input type="url" id="aExternalUrl" class="input" placeholder="https://youtube.com/shorts/..." />
+              </div>
+              <button type="submit" id="aUploadBtn" class="btn btn-gold" style="width:100%; justify-content:center;">Publish Video Review Now →</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.7rem; color:var(--gold-bright); margin-bottom:12px;">ALL VIDEO REVIEWS</h3>
+            <div id="adminReviewsList" class="item-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PRICING -->
+      <div id="tab-pricing" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:1.7rem; color:var(--gold-bright); margin-bottom:14px;">TRAINING PROGRAMS</h3>
+            <div id="adminProgramsList" class="item-list"></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.7rem; color:var(--gold-bright); margin-bottom:14px;">NUTRITION PROTOCOLS</h3>
+            <div id="adminNutritionList" class="item-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: WEBSITE LOGO -->
+      <div id="tab-logo" style="display:none;">
+        <div class="card" style="max-width:540px;">
+          <h3 style="font-size:1.7rem; color:var(--gold-bright); margin-bottom:10px;">WEBSITE LOGO</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:16px;">
+            Upload your RP Fitness emblem (.png, .jpg, .webp). It will automatically update the Navbar, Hero Coach Card, Footer, and Browser Tab Favicon.
+          </p>
+          <div id="logoPreviewWrap" style="margin-bottom:18px; display:none; text-align:center;">
+            <img id="adminLogoPreview" src="" alt="Current Logo" style="width:150px; height:150px; border-radius:50%; object-fit:cover; transform:scale(1.05); border:2px solid var(--gold); box-shadow:0 10px 30px rgba(0,0,0,0.6);" />
+          </div>
+          <div id="logoAlert" class="alert"></div>
+          <form id="logoUploadForm" onsubmit="uploadSiteLogo(event)">
+            <div class="form-group">
+              <label>Choose Logo Image</label>
+              <input type="file" id="siteLogoFile" accept="image/*" class="input" required />
+            </div>
+            <button type="submit" id="logoBtn" class="btn btn-gold">Upload &amp; Activate Logo →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let TOKEN = localStorage.getItem("rp_admin_token") || "";
+    let DASH_DATA = { logoUrl: null, consultations: [], reviews: [], programs: [], nutritionPlans: [] };
+
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    async function apiFetch(url, options = {}) {
+      options.headers = options.headers || {};
+      if (TOKEN) options.headers["Authorization"] = "Bearer " + TOKEN;
+      const res = await fetch(url, options);
+      if (res.status === 401) {
+        logout();
+        throw new Error("Session expired.");
+      }
+      return res;
+    }
+
+    async function init() {
+      if (!TOKEN) return;
+      try {
+        const res = await apiFetch("/api/auth/verify");
+        if (res.ok) showDashboard();
+      } catch {
+        logout();
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const alertEl = document.getElementById("loginAlert");
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("loginUser").value,
+            password: document.getElementById("loginPass").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Login failed");
+
+        TOKEN = data.token;
+        localStorage.setItem("rp_admin_token", TOKEN);
+        showDashboard();
+      } catch (err) {
+        alertEl.className = "alert err";
+        alertEl.textContent = err.message;
+      }
+    }
+
+    function logout() {
+      TOKEN = "";
+      localStorage.removeItem("rp_admin_token");
+      document.getElementById("dashView").style.display = "none";
+      document.getElementById("loginView").style.display = "grid";
+    }
+
+    async function showDashboard() {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("dashView").style.display = "block";
+      await loadDashboard();
+    }
+
+    async function loadDashboard() {
+      const res = await apiFetch("/api/admin/dashboard");
+      DASH_DATA = await res.json();
+
+      document.getElementById("statLeads").textContent = DASH_DATA.consultations.length;
+      document.getElementById("statNew").textContent = DASH_DATA.consultations.filter(c => c.status === "New").length;
+      document.getElementById("statPubRev").textContent = DASH_DATA.reviews.filter(r => r.approved).length;
+      document.getElementById("statPendRev").textContent = DASH_DATA.reviews.filter(r => !r.approved).length;
+
+      if (DASH_DATA.logoUrl) {
+        document.getElementById("logoPreviewWrap").style.display = "block";
+        document.getElementById("adminLogoPreview").src = DASH_DATA.logoUrl;
+        const topLogo = document.getElementById("topbarLogo");
+        topLogo.src = DASH_DATA.logoUrl;
+        topLogo.style.display = "block";
+        document.getElementById("adminFavicon").href = DASH_DATA.logoUrl;
+      }
+
+      renderLeads();
+      renderAdminReviews();
+      renderAdminPricing();
+    }
+
+    function renderLeads() {
+      const el = document.getElementById("leadsList");
+      if (!DASH_DATA.consultations.length) {
+        el.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No client consultation submissions yet.</div>`;
+        return;
+      }
+
+      el.innerHTML = DASH_DATA.consultations.map(lead => {
+        const waDigits = lead.phone.replace(/\D/g, "");
+        const waLink = `https://wa.me/${waDigits.length === 10 ? "91" + waDigits : waDigits}?text=${encodeURIComponent("Hi " + lead.name + ", this is Coach Raj Pandey from RP Fitness regarding your " + lead.program + " inquiry!")}`;
+        return `
+          <div class="lead-card">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+              <div>
+                <strong style="font-size:1.1rem;">${esc(lead.name)}</strong>
+                <span class="badge ${lead.status === "New" ? "badge-new" : "badge-ok"}" style="margin-left:8px;">${esc(lead.status)}</span>
+                <div style="font-size:0.82rem; color:var(--muted);">
+                  📞 ${esc(lead.phone)} • 📧 ${esc(lead.email || "N/A")} • ${new Date(lead.createdAt).toLocaleString()}
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="${waLink}" target="_blank" class="btn btn-green">💬 Reply WhatsApp</a>
+                <button onclick="deleteLead('${lead.id}')" class="btn btn-danger">Delete</button>
+              </div>
+            </div>
+            <div style="font-size:0.88rem; color:var(--gold-bright);">
+              <strong>Program:</strong> ${esc(lead.program)} • <strong>Mode:</strong> ${esc(lead.mode)} • <strong>Diet:</strong> ${esc(lead.dietPreference)}
+            </div>
+            ${lead.message ? `<div style="font-size:0.88rem; color:var(--muted);"><strong>Goal/Notes:</strong> ${esc(lead.message)}</div>` : ""}
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+              <select class="input" style="max-width:180px;" onchange="updateLead('${lead.id}', this.value, null)">
+                ${["New", "Contacted", "Enrolled", "Archived"].map(st => `<option value="${st}" ${lead.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+              <input type="text" class="input" style="flex:1; min-width:200px;" placeholder="Add coach notes..." value="${esc(lead.coachNotes || "")}" onblur="updateLead('${lead.id}', null, this.value)" />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateLead(id, status, coachNotes) {
+      const body = {};
+      if (status !== null) body.status = status;
+      if (coachNotes !== null) body.coachNotes = coachNotes;
+      await apiFetch(`/api/admin/consultations/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      await loadDashboard();
+    }
+
+    async function deleteLead(id) {
+      if (!confirm("Delete this consultation inquiry?")) return;
+      await apiFetch(`/api/admin/consultations/${id}`, { method: "DELETE" });
+      await loadDashboard();
+    }
+
+    async function uploadAdminReview(e) {
+      e.preventDefault();
+      const btn = document.getElementById("aUploadBtn");
+      const alertEl = document.getElementById("adminUploadAlert");
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      const fd = new FormData();
+      fd.append("clientName", document.getElementById("aClientName").value);
+      fd.append("category", document.getElementById("aCategory").value);
+      fd.append("programUsed", document.getElementById("aProgram").value);
+      fd.append("quote", document.getElementById("aQuote").value);
+      fd.append("externalUrl", document.getElementById("aExternalUrl").value);
+
+      const file = document.getElementById("aVideoFile").files[0];
+      if (file) fd.append("video", file);
+
+      try {
+        const res = await apiFetch("/api/admin/reviews/upload", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Upload failed");
+
+        alertEl.className = "alert ok";
+        alertEl.textContent = "Client video review published!";
+        document.getElementById("adminUploadForm").reset();
+        await loadDashboard();
+      } catch (err) {
+        alertEl.className = "alert err";
+        alertEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Video Review Now →";
+      }
+    }
+
+    function renderAdminReviews() {
+      const el = document.getElementById("adminReviewsList");
+      if (!DASH_DATA.reviews.length) {
+        el.innerHTML = `<div style="color:var(--muted); font-size:0.9rem;">No video reviews uploaded yet. Use the form on the left to upload your first client transformation video!</div>`;
+        return;
+      }
+
+      el.innerHTML = DASH_DATA.reviews.map(rev => `
+        <div class="lead-card">
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+            <div>
+              <strong>${esc(rev.clientName)}</strong>
+              <span class="badge ${rev.approved ? "badge-ok" : "badge-new"}" style="margin-left:6px;">
+                ${rev.approved ? "Published" : "Pending Approval"}
+              </span>
+              <div style="font-size:0.8rem; color:var(--gold-bright);">${esc(rev.programUsed)} (${esc(rev.category)})</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button onclick="toggleApprove('${rev.id}', ${!rev.approved})" class="btn ${rev.approved ? "btn-outline" : "btn-green"}">
+                ${rev.approved ? "Hide" : "Approve"}
+              </button>
+              <button onclick="deleteReview('${rev.id}')" class="btn btn-danger">Delete</button>
+            </div>
+          </div>
+          <p style="font-size:0.86rem; color:var(--muted);">“${esc(rev.quote)}”</p>
+          ${rev.videoType === "youtube"
+            ? `<iframe height="190" style="width:100%; border-radius:10px; border:none;" src="${esc(rev.videoUrl)}" allowfullscreen></iframe>`
+            : `<video controls style="width:100%; max-height:220px; border-radius:10px;" src="${esc(rev.videoUrl)}"></video>`
+          }
+        </div>
+      `).join("");
+    }
+
+    async function toggleApprove(id, approved) {
+      await apiFetch(`/api/admin/reviews/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approved })
+      });
+      await loadDashboard();
+    }
+
+    async function deleteReview(id) {
+      if (!confirm("Permanently delete this video review?")) return;
+      await apiFetch(`/api/admin/reviews/${id}`, { method: "DELETE" });
+      await loadDashboard();
+    }
+
+    function renderAdminPricing() {
+      document.getElementById("adminProgramsList").innerHTML = DASH_DATA.programs.map(p => `
+        <div class="lead-card">
+          <strong>${esc(p.number)}. ${esc(p.title)}</strong>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div class="form-group" style="margin:0;">
+              <label>Offline ₹</label>
+              <input type="number" id="off_${p.id}" class="input" value="${p.offlinePrice}" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Online ₹</label>
+              <input type="number" id="on_${p.id}" class="input" value="${p.onlinePrice}" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Sessions</label>
+              <input type="number" id="ses_${p.id}" class="input" value="${p.sessions}" />
+            </div>
+          </div>
+          <button onclick="saveProgram('${p.id}')" class="btn btn-gold" style="width:fit-content;">Save Changes</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminNutritionList").innerHTML = DASH_DATA.nutritionPlans.map(n => `
+        <div class="lead-card">
+          <strong>${esc(n.title)}</strong>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group" style="margin:0;">
+              <label>Price ₹</label>
+              <input type="number" id="np_${n.id}" class="input" value="${n.price}" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Badge</label>
+              <input type="text" id="nb_${n.id}" class="input" value="${esc(n.badge)}" />
+            </div>
+          </div>
+          <button onclick="saveNutrition('${n.id}')" class="btn btn-gold" style="width:fit-content;">Save Changes</button>
+        </div>
+      `).join("");
+    }
+
+    async function saveProgram(id) {
+      await apiFetch(`/api/admin/programs/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          offlinePrice: document.getElementById(`off_${id}`).value,
+          onlinePrice: document.getElementById(`on_${id}`).value,
+          sessions: document.getElementById(`ses_${id}`).value
+        })
+      });
+      alert("Program pricing updated on live site!");
+    }
+
+    async function saveNutrition(id) {
+      await apiFetch(`/api/admin/nutrition/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          price: document.getElementById(`np_${id}`).value,
+          badge: document.getElementById(`nb_${id}`).value
+        })
+      });
+      alert("Nutrition plan updated on live site!");
+    }
+
+    async function uploadSiteLogo(e) {
+      e.preventDefault();
+      const btn = document.getElementById("logoBtn");
+      const alertEl = document.getElementById("logoAlert");
+      const file = document.getElementById("siteLogoFile").files[0];
+      if (!file) return;
+
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+      const fd = new FormData();
+      fd.append("logo", file);
+
+      try {
+        const res = await apiFetch("/api/admin/logo", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Upload failed");
+
+        alertEl.className = "alert ok";
+        alertEl.textContent = "Logo uploaded and live on your website!";
+        document.getElementById("logoUploadForm").reset();
+        await loadDashboard();
+      } catch (err) {
+        alertEl.className = "alert err";
+        alertEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload & Activate Logo →";
+      }
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["leads", "reviews", "pricing", "logo"].forEach(t => {
+        document.getElementById(`tab-${t}`).style.display = t === name ? "block" : "none";
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
